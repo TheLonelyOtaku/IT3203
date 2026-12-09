@@ -7,6 +7,7 @@
         <meta name="author" content="Jinghui Liu">
         <title>Quiz</title>
         <link rel="stylesheet" href="style.css">
+        <script src="nav.js" defer></script>
     </head>    
 
     <body class="light-gray">
@@ -16,8 +17,9 @@
             <h3>A project for IT3203</h3>  
         </header>
         <!-- Navigation menu -->
-        <nav>
-            <ul class="nav-menu">
+        <nav class="site-nav">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+            <ul class="nav-menu" id="navigation">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="topic1.html">History</a></li>
                 <li><a href="topic2.html">Apache and Nginx</a></li>
@@ -60,20 +62,28 @@
                 </div>
 
                 <div class="quiz-question">
-                    <p>4. Fill in the blank: HTML stands for <strong>HyperText ________ Language</strong>.</p>
-                    <input type="text" name="q4" placeholder="Answer(First letter must be capitalized)" style="width: 40%; padding: 8px;">
+                    <p>4. What is Apache's market share?</p>
+                    <label><input type="radio" name="q4" value="A"> 25.5%</label><br>
+                    <label><input type="radio" name="q4" value="B"> 28.1%</label><br>
+                    <label><input type="radio" name="q4" value="C"> 30.3%</label><br>
+                    <label><input type="radio" name="q4" value="D"> 35.2%</label>
                 </div>
 
                 <div class="quiz-question">
-                    <p>5. Fill in the blank: CDN stands for <strong>Content ________ Network</strong>.</p>
+                    <p>5. Fill in the blank: HTML stands for <strong>HyperText ________ Language</strong>.</p>
                     <input type="text" name="q5" placeholder="Answer(First letter must be capitalized)" style="width: 40%; padding: 8px;">
                 </div>
+
                 <div class="quiz-question">
-                    <p>6. Select the two web servers this website talks about.</p>
-                    <label><input type="checkbox" name="q6" value="A"> Apache</label><br>
-                    <label><input type="checkbox" name="q6" value="B"> Nginx</label><br>
-                    <label><input type="checkbox" name="q6" value="C"> IIS</label><br>
-                    <label><input type="checkbox" name="q6" value="D"> Lighttpd</label>
+                    <p>6. Fill in the blank: CDN stands for <strong>Content ________ Network</strong>.</p>
+                    <input type="text" name="q6" placeholder="Answer(First letter must be capitalized)" style="width: 40%; padding: 8px;">
+                </div>
+                <div class="quiz-question">
+                    <p>7. Select the two web servers this website talks about.</p>
+                    <label><input type="checkbox" name="q7" value="A"> Apache</label><br>
+                    <label><input type="checkbox" name="q7" value="B"> Nginx</label><br>
+                    <label><input type="checkbox" name="q7" value="C"> IIS</label><br>
+                    <label><input type="checkbox" name="q7" value="D"> Lighttpd</label>
                 </div>
                 <div class="quiz-nav-container">
                     <button type="submit" id="submit-answer">Submit</button>
@@ -91,8 +101,9 @@
                     <h3>Correct Answers</h3>
                     <ol>
                         <li>Hypertext Transfer Protocol</li>
-                        <li>1991</li>
+                        <li>1990</li>
                         <li>To style the appearance of a web page</li>
+                        <li>30.3%</li>
                         <li>Markup</li>
                         <li>Delivery</li>
                         <li>Apache and Nginx</li>

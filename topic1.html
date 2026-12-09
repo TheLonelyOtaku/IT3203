@@ -7,6 +7,7 @@
         <meta name="author" content="Jinghui Liu">
         <title>History of Web Servers</title>
         <link rel="stylesheet" href="style.css">
+        <script src="nav.js" defer></script>
     </head>    
 
     <body class="light-gray">
@@ -15,8 +16,9 @@
             <h1>History of Web Servers</h1> 
         </header>
         <!-- navigation menu -->
-        <nav>
-            <ul class="nav-menu">
+        <nav class="site-nav">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+            <ul class="nav-menu" id="navigation">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="topic1.html">History</a></li>
                 <li><a href="topic2.html">Apache and Nginx</a></li>
@@ -30,7 +32,7 @@
         <div class="container">
             <h3>The First Web Server (CERN httpd)</h3>
             <p class="itl">August 6, 1991</p>
-            <p>Berners-Lee publicly an announces the World Wide Web project along with releasing the first website info.cern.ch . The website was hosted on Berners-Lee’s NeXT computer with the web server named CERN httpd </p>
+            <p>Berners-Lee publicly an announces the World Wide Web project, created and work on since 1990, along with releasing the first website info.cern.ch. The website was hosted on Berners-Lee’s NeXT computer with the web server named CERN httpd </p>
             <h3>The First Web Server outside Europe</h3>
             <p class="itl">December 12, 1991</p>
             <p>Stanford Linear Accelerator Laboratory launches the first website in the United States slac.stanford.edu with it being the first website to be linked to a database and the first webserver outside of Europe, beginning the "World" part of the World Wide Web.</p>

@@ -7,11 +7,12 @@ const retakeLink = document.getElementById("retake-quiz");
 /* correct answers for the quiz */
 const correctAnswers = {
     q1: "A",
-    q2: "B",
+    q2: "A",
     q3: "A",
-    q4: "Markup",
-    q5: "Delivery",
-    q6: ["A", "B"]
+    q4: "C",
+    q5: "Markup",
+    q6: "Delivery",
+    q7: ["A", "B"]
 };
 /* the timer */
 const quizDurationSeconds = 10 * 60;
@@ -42,10 +43,10 @@ function submitQuiz() {
         const textInput = document.querySelector(`input[name="${question}"]`);
         totalQuestions++;
         let isCorrect = false;
-        if (question === "q4" || question === "q5") {
+        if (question === "q5" || question === "q6") {
             const value = textInput ? textInput.value.trim().toLowerCase() : "";
             isCorrect = value === correctAnswers[question].toLowerCase();
-        } else if (question === "q6") {
+        } else if (question === "q7") {
             const checkedValues = Array.from(selected).map(item => item.value).sort();
             const correctValues = ["A", "B"].sort();
             isCorrect = JSON.stringify(checkedValues) === JSON.stringify(correctValues);

@@ -44,6 +44,7 @@ body {
 /* horizontal Navigation bar */
 .nav-menu {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     list-style-type: none;
     margin: 0;
@@ -60,6 +61,45 @@ body {
 }
 .nav-menu li a:hover {
     background-color: #111;
+}
+.nav-menu li a:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: -3px;
+    background-color: #111;
+}
+.nav-toggle {
+    display: none;
+}
+@media (max-width: 735px) {
+    .nav-menu {
+        flex-direction: column;
+    }
+    .nav-menu li a {
+        text-align: left;
+        border-right: 0;
+        border-bottom: 1px solid #bbb;
+    }
+    .site-nav.is-collapsible .nav-toggle {
+        display: block;
+        width: 100%;
+        padding: 14px 16px;
+        border: 0;
+        color: white;
+        background-color: #f22525;
+        text-align: left;
+        font: inherit;
+        cursor: pointer;
+    }
+    .site-nav.is-collapsible .nav-toggle:hover,
+    .site-nav.is-collapsible .nav-toggle:focus-visible {
+        background-color: #111;
+    }
+    .site-nav.is-collapsible .nav-menu {
+        display: none;
+    }
+    .site-nav.is-collapsible.is-open .nav-menu {
+        display: flex;
+    }
 }
 .light-gray {
     background-color: #f1f1f1;

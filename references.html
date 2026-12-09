@@ -7,6 +7,7 @@
         <meta name="author" content="Jinghui Liu">
         <title>References</title>
         <link rel="stylesheet" href="style.css">
+        <script src="nav.js" defer></script>
     </head>    
 
     <body class="light-gray">
@@ -15,8 +16,9 @@
             <h1>References</h1> 
         </header>
         <!-- Navigation menu -->
-        <nav>
-            <ul class="nav-menu">
+        <nav class="site-nav">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+            <ul class="nav-menu" id="navigation">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="topic1.html">History</a></li>
                 <li><a href="topic2.html">Apache and Nginx</a></li>
