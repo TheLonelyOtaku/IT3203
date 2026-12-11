@@ -7,12 +7,15 @@ const retakeLink = document.getElementById("retake-quiz");
 /* correct answers for the quiz */
 const correctAnswers = {
     q1: "A",
-    q2: "A",
-    q3: "A",
-    q4: "C",
-    q5: "Markup",
-    q6: "Delivery",
-    q7: ["A", "B"]
+    q2: "D",
+    q3: "D",
+    q4: "A",
+    q5: "A",
+    q6: "C",
+    q7: "C",
+    q8: "Markup",
+    q9: "Delivery",
+    q10: ["A", "B"]
 };
 /* the timer */
 const quizDurationSeconds = 10 * 60;
@@ -43,10 +46,10 @@ function submitQuiz() {
         const textInput = document.querySelector(`input[name="${question}"]`);
         totalQuestions++;
         let isCorrect = false;
-        if (question === "q5" || question === "q6") {
+        if (question === "q8" || question === "q9") {
             const value = textInput ? textInput.value.trim().toLowerCase() : "";
             isCorrect = value === correctAnswers[question].toLowerCase();
-        } else if (question === "q7") {
+        } else if (question === "q10") {
             const checkedValues = Array.from(selected).map(item => item.value).sort();
             const correctValues = ["A", "B"].sort();
             isCorrect = JSON.stringify(checkedValues) === JSON.stringify(correctValues);
@@ -65,10 +68,10 @@ function submitQuiz() {
     const elapsedSeconds = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
     const elapsedTime = formatTime(elapsedSeconds);
     if (quizResult) {
-        const status = score >= 4 ? "PASS" : "FAILED";
+        const status = score >= 7 ? "PASS" : "FAILED";
         quizResult.textContent = `${status}\nYou scored ${score} out of ${totalQuestions} in ${elapsedTime}.`;
-        quizResult.classList.toggle("passed", score >= 4);
-        quizResult.classList.toggle("failed", score < 4);
+        quizResult.classList.toggle("passed", score >= 7);
+        quizResult.classList.toggle("failed", score < 7);
     }
     if (correctAnswersList) {
         correctAnswersList.hidden = false;
